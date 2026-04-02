@@ -1,0 +1,18 @@
+{
+  "name": "Work Hours Tracker",
+  "short_name": "Work Hours",
+  "description": "A local-first work hours tracker with sessions, entries, and text export.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3efe6",
+  "theme_color": "#17324d",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

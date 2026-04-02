@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#17324d" />
+    <meta name="description" content="Local-first work hours tracker with sessions and time entries." />
+    <title>Work Hours Tracker</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Local-first work log</p>
+          <h1>Work Hours Tracker</h1>
+          <p class="hero-copy">
+            Track open sessions, add timestamped entries, and export clean text anytime.
+          </p>
+        </div>
+        <div class="status-chip" id="statusChip">Ready</div>
+      </header>
+
+      <main class="layout">
+        <section class="card primary-card" aria-labelledby="session-controls-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Today</p>
+              <h2 id="session-controls-title">Session Controls</h2>
+            </div>
+            <button class="ghost-button" id="viewCurrentSessionButton" type="button">
+              View Current Session
+            </button>
+          </div>
+
+          <div class="session-summary" id="sessionSummary">
+            <p class="empty-state">Loading session details…</p>
+          </div>
+
+          <div class="button-grid">
+            <button class="primary-button" id="startSessionButton" type="button">
+              Start Session
+            </button>
+            <button class="danger-button" id="closeSessionButton" type="button">
+              Close Session
+            </button>
+            <button class="secondary-button" id="reopenLastButton" type="button">
+              Reopen Last Closed Session
+            </button>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="entry-form-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Current session</p>
+              <h2 id="entry-form-title">Add or Edit Entry</h2>
+            </div>
+            <div class="pill" id="entryModePill">New Entry</div>
+          </div>
+
+          <form id="entryForm" novalidate>
+            <input id="entryId" name="entryId" type="hidden" />
+
+            <label class="field">
+              <span>Start time</span>
+              <input id="entryStart" name="entryStart" type="datetime-local" required />
+            </label>
+
+            <label class="field">
+              <span>End time</span>
+              <input id="entryEnd" name="entryEnd" type="datetime-local" required />
+            </label>
+
+            <label class="field">
+              <span>Note</span>
+              <textarea
+                id="entryNote"
+                name="entryNote"
+                rows="3"
+                maxlength="400"
+                placeholder="Optional description of what you worked on"
+              ></textarea>
+            </label>
+
+            <div class="inline-summary">
+              <span>Duration</span>
+              <strong id="entryDurationPreview">0m</strong>
+            </div>
+
+            <p class="form-message" id="entryFormMessage" role="alert" aria-live="polite"></p>
+
+            <div class="button-row">
+              <button class="primary-button" id="saveEntryButton" type="submit">Save Entry</button>
+              <button class="ghost-button" id="cancelEditButton" type="button">Cancel Edit</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="viewer-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Details</p>
+              <h2 id="viewer-title">Viewed Session</h2>
+            </div>
+            <div class="pill" id="viewedSessionPill">No session selected</div>
+          </div>
+
+          <div id="viewedSessionMeta" class="session-meta-block">
+            <p class="empty-state">Start a session to begin tracking your work.</p>
+          </div>
+
+          <div class="entries-list" id="entriesList" aria-live="polite"></div>
+        </section>
+
+        <section class="card" aria-labelledby="history-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Recent activity</p>
+              <h2 id="history-title">Session History</h2>
+            </div>
+          </div>
+
+          <div id="historyList" class="history-list">
+            <p class="empty-state">No saved sessions yet.</p>
+          </div>
+        </section>
+
+        <section class="card export-card" aria-labelledby="export-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Shareable text</p>
+              <h2 id="export-title">Session Export</h2>
+            </div>
+            <button class="secondary-button" id="copyExportButton" type="button">Copy Export</button>
+          </div>
+
+          <label class="field">
+            <span>Export text for the currently viewed session</span>
+            <textarea
+              id="exportText"
+              rows="14"
+              readonly
+              spellcheck="false"
+              placeholder="Select a session to generate export text."
+            ></textarea>
+          </label>
+        </section>
+      </main>
+
+      <div class="toast-area" aria-live="polite" aria-atomic="true">
+        <p class="toast-message" id="statusMessage">Welcome.</p>
+      </div>
+    </div>
+
+    <template id="entryCardTemplate">
+      <article class="entry-card">
+        <div class="entry-card-top">
+          <div>
+            <h3 class="entry-title"></h3>
+            <p class="entry-time-range"></p>
+          </div>
+          <div class="entry-duration"></div>
+        </div>
+        <p class="entry-note"></p>
+        <div class="entry-actions">
+          <button class="ghost-button entry-edit-button" type="button">Edit</button>
+          <button class="danger-text-button entry-delete-button" type="button">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
